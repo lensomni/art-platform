@@ -1,0 +1,23 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/project_db}
+    username: ${SPRING_DATASOURCE_USERNAME:user}
+    password: ${SPRING_DATASOURCE_PASSWORD:pass}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  flyway:
+      enabled: false
+
+jwt:
+  secret: super-secret-key-with-at-least-64-characters-1234567890abcdefghijklmnopqrstuvwxyzABCDEF
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    com.lensomni: DEBUG
